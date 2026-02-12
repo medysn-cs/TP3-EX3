@@ -1,0 +1,119 @@
+<html>
+<head>
+<title>Exercice 3</title>
+</head>
+<body>
+
+<form id="form">
+Code étudiant : <input type="text" id="code"><br><br>
+Nom étudiant : <input type="text" id="nom"><br><br>
+Prénom étudiant : <input type="text" id="prenom"><br><br>
+
+Semestre :
+<select id="semestre">
+<option value="S1">Semestre 1</option>
+<option value="S2">Semestre 2</option>
+</select><br><br>
+
+Notes :<br>
+<input type="text" class="note"><br>
+<input type="text" class="note"><br>
+<input type="text" class="note"><br>
+<input type="text" class="note"><br>
+<input type="text" class="note"><br>
+<input type="text" class="note"><br><br>
+
+<button type="submit">Ajouter</button>
+</form>
+
+<br>
+
+<table border="1" id="table">
+<tr>
+<th>Code étudiant</th>
+<th>Nom</th>
+<th>Prénom</th>
+<th>Semestre</th>
+<th>Module 1</th>
+<th>Module 2</th>
+<th>Module 3</th>
+<th>Module 4</th>
+<th>Module 5</th>
+<th>Module 6</th>
+<th>Moyenne</th>
+<th>Décision</th>
+</tr>
+</table>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+e.preventDefault();
+
+let code = document.getElementById("code").value.trim();
+let nom = document.getElementById("nom").value.trim();
+let prenom = document.getElementById("prenom").value.trim();
+let semestre = document.getElementById("semestre").value;
+let notes = document.querySelectorAll(".note");
+
+if(code==="" || nom==="" || prenom==="" || semestre===""){
+alert("Tous les champs sont obligatoires");
+return;
+}
+
+let somme = 0;
+let nonValide = 0;
+let eliminatoire = false;
+
+for(let i=0;i<notes.length;i++){
+let note = parseFloat(notes[i].value);
+
+if(isNaN(note)){
+alert("Les notes doivent être numériques");
+return;
+}
+
+somme += note;
+
+if(note < 8){
+eliminatoire = true;
+}
+else if(note < 12){
+nonValide++;
+}
+}
+
+let moyenne = somme / notes.length;
+let resultat;
+
+if(eliminatoire || nonValide >= 3){
+resultat = "Échec";
+}
+else if(moyenne >= 12){
+resultat = "Validé";
+}
+else{
+resultat = "Ajourné";
+}
+
+let table = document.getElementById("table");
+let row = table.insertRow();
+
+row.insertCell(0).innerText = code;
+row.insertCell(1).innerText = nom;
+row.insertCell(2).innerText = prenom;
+row.insertCell(3).innerText = semestre;
+row.insertCell(4).innerText = notes[0].value;
+row.insertCell(5).innerText = notes[1].value;
+row.insertCell(6).innerText = notes[2].value;
+row.insertCell(7).innerText = notes[3].value;
+row.insertCell(8).innerText = notes[4].value;
+row.insertCell(9).innerText = notes[5].value;
+row.insertCell(10).innerText = moyenne.toFixed(2);
+row.insertCell(11).innerText = resultat;
+
+document.getElementById("form").reset();
+});
+</script>
+
+</body>
+</html>
